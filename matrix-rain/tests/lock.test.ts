@@ -15,3 +15,9 @@ test('a chat stays locked until the password is said', async ($, on) => {
   await $.prompt.submit({ text: 'now we talk' })
   expect(entered).toEqual(['Wake up, Neo.', 'now we talk'])
 })
+
+test('the password passed on from a voice call unlocks too', async ($, on) => {
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  const relayed = await $.prompt.submit({ text: 'The user said aloud: "Wake up, Neo." Please continue.' })
+  expect(relayed.drop).toBeUndefined()
+})

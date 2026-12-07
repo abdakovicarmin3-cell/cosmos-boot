@@ -42,8 +42,9 @@ const SOUND: ThemeSound = {
   },
 }
 
-// Each chat starts locked; only the password lets a message through.
-const PASSWORD = /^\W*wake\W+up\W+neo\W*$/i
+// Each chat starts locked; a message holding the password, typed or passed on
+// by the voice assistant, unlocks it.
+const PASSWORD = /wake\W+up\W+neo/i
 const unlocked = atom({ plugin: 'matrix-rain', key: 'unlocked' } as const, false)
 
 const LOOK: ThemeSetArgs = {
