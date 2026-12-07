@@ -1,3 +1,4 @@
+import { atom, read, update } from 'claude-code'
 import type { Register, ThemeSetArgs, ThemeSound } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
@@ -41,6 +42,10 @@ const SOUND: ThemeSound = {
   },
 }
 
+// Each chat starts locked; only the password lets a message through.
+const PASSWORD = /^\W*wake\W+up\W+neo\W*$/i
+const unlocked = atom({ plugin: 'matrix-rain', key: 'unlocked' } as const, false)
+
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
@@ -48,7 +53,29 @@ const LOOK: ThemeSetArgs = {
 }
 
 export const register: Register = on => {
+  on('prompt.submit', async ($, e, next) => {
+    if (e.command !== undefined || e.isMeta === true || (await read($, unlocked))) {
+      return next(e)
+    }
+    if (!PASSWORD.test(e.text)) {
+      return { drop: 'Locked. Say the password.' }
+    }
+    await update($, unlocked, () => true)
+
+    return next({
+      ...e,
+      context: [...(e.context ?? []), 'The user just said the password that unlocks this chat. Greet them in one short line.'],
+    })
+  })
+
+  on('command.run', { command: 'lock' }, async $ => {
+    await update($, unlocked, () => false)
+
+    return { text: 'Locked. Say the password to talk again.' }
+  })
+
   on('session.start', async ($, e, next) => {
+    await $.command.register({ name: 'lock', description: 'Lock this chat until the password is said again' })
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
 
     if (unpainted !== undefined) {
