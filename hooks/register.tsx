@@ -17,24 +17,41 @@ let toSky: Timer | undefined
 
 // Plays the intro, then swaps in the calm sky half a second after it faded,
 // so a later redraw of the backdrop never replays the intro.
-async function playIntro($: EngineInterface) {
+async function playIntro($: EngineInterface): Promise<string> {
   toSky?.cancel()
   const set = await $.theme.set(look(INTRO_SCENE))
+  const report = set.isDrawn ? 'getekend door de app' : `niet getekend: ${set.reason}`
   if (!set.isDrawn && set.requestId === undefined) {
     // The terminal and editors draw no backdrop: nothing to play there.
     // With a requestId the theme stands and draws once an app attaches.
-    return
+    return report
   }
   toSky = $.clock.after(INTRO_MS + 500, () => {
     void $.theme.set(look(SKY_SCENE))
   })
+  return report
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
-    await playIntro($)
+    const report = await playIntro($)
+    $.ui.toast(`cosmos-boot geladen: ${report}`)
+    await $.command
+      .register({
+        name: 'kosmos',
+        description: 'Play the cosmos-boot start-up animation again and say what the app answered',
+      })
+      .catch(() => undefined)
     return result
+  })
+
+  on('command.run', { command: 'kosmos' }, async $ => {
+    const report = await playIntro($)
+    const surfaces = await $.session.surfaces()
+    return {
+      text: `cosmos-boot: achtergrond ${report}. Schermen die deze sessie tekenen: ${surfaces.length === 0 ? 'geen' : surfaces.join(', ')}.`,
+    }
   })
 
   // Opening the app on a running session counts as opening Claude too.

@@ -1,6 +1,6 @@
 {
   "name": "cosmos-boot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A 7-second space start-up animation behind the chat (stars, orbiting planets, the Claude spark, HUD code typing itself), then a calm starry sky.",
   "license": "MIT"
 }

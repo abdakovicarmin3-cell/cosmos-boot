@@ -19,6 +19,8 @@ test('the intro plays for 7 s, then the calm sky takes over', async ($, on) => {
     return { value: { isDrawn: true, requestId: 'site:backdrop' } }
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'kosmos' } }))
+  on('ui.toast', () => ({ value: undefined }))
 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   expect(INTRO_MS).toBe(7000)
@@ -53,6 +55,8 @@ test('where no backdrop is drawn (terminal), nothing is scheduled', async ($, on
     return { value: { isDrawn: false, reason: 'no surface draws themes' } }
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'kosmos' } }))
+  on('ui.toast', () => ({ value: undefined }))
 
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   await clock.advance(10_000)
@@ -68,6 +72,8 @@ test('a theme that waits for the app still swaps to the sky', async ($, on) => {
     return { value: { isDrawn: false, requestId: 'backdrop', reason: 'no attached client yet' } }
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'kosmos' } }))
+  on('ui.toast', () => ({ value: undefined }))
 
   await $.session.start({ cwd: '/', surface: null, isInteractive: false })
   await clock.advance(INTRO_MS + 500)
