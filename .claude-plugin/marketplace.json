@@ -1,0 +1,5 @@
+{
+  "name": "cosmos-boot",
+  "owner": { "name": "abdakovicarmin3-cell" },
+  "plugins": [{ "name": "cosmos-boot", "source": "./" }]
+}
