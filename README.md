@@ -19,3 +19,11 @@ claude plugin install cosmos-boot --marketplace abdakovicarmin3-cell/cosmos-boot
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `abdakovicarmin3-cell/cosmos-boot`, then Add plugin.
+
+## Also in this repository
+
+`matrix-rain`: green digital rain on black. See `matrix-rain/README.md`.
+
+```
+/plugin install matrix-rain --marketplace abdakovicarmin3-cell/cosmos-boot
+```
