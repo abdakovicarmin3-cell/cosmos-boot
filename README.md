@@ -19,5 +19,3 @@ claude plugin install cosmos-boot --marketplace abdakovicarmin3-cell/cosmos-boot
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `abdakovicarmin3-cell/cosmos-boot`, then Add plugin.
-
-This repository is private: the install works only on a machine whose git can already reach it (an SSH key for GitHub, or `gh auth login` then `gh auth setup-git`).
