@@ -70,6 +70,29 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // Soft digital key ticks while the reply's words stream in.
+  on('turn.step', async function* ($, e, next) {
+    if (e.agentId !== undefined) {
+      return yield* next(e)
+    }
+    let stop: AbortController | undefined
+
+    try {
+      for await (const chunk of next(e)) {
+        if (chunk.kind === 'text' && stop === undefined) {
+          stop = new AbortController()
+          $.audio.play({ asset: 'sounds/typing.wav' }, { shouldLoop: true, gain: 0.5, signal: stop.signal }).catch(() => {})
+        } else if (chunk.kind !== 'text' && stop !== undefined) {
+          stop.abort()
+          stop = undefined
+        }
+        yield chunk
+      }
+    } finally {
+      stop?.abort()
+    }
+  })
+
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
       return next(e)
