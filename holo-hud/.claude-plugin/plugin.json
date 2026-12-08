@@ -1,7 +1,6 @@
 {
   "name": "holo-hud",
-  "version": "0.1.0",
-  "description": "A holographic HUD behind the chat: cyan rings, a radar sweep and a grid on dark navy, with a soft hum. Each chat stays locked until 'Wake up, Neo'.",
-  "license": "MIT",
-  "types": "./types/index.d.ts"
+  "version": "0.2.0",
+  "description": "A holographic HUD behind the chat: cyan rings, a radar sweep and a grid on dark navy, with a soft hum.",
+  "license": "MIT"
 }

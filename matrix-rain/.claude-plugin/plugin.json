@@ -1,7 +1,6 @@
 {
   "name": "matrix-rain",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Black background with green digital rain falling behind the chat, plus a quiet ambient sound.",
-  "license": "MIT",
-  "types": "./types/index.d.ts"
+  "license": "MIT"
 }
