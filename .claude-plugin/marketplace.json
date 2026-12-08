@@ -1,8 +1,20 @@
 {
   "name": "cosmos-boot",
-  "owner": { "name": "abdakovicarmin3-cell" },
+  "owner": {
+    "name": "abdakovicarmin3-cell"
+  },
   "plugins": [
-    { "name": "cosmos-boot", "source": "./" },
-    { "name": "matrix-rain", "source": "./matrix-rain" }
+    {
+      "name": "cosmos-boot",
+      "source": "./"
+    },
+    {
+      "name": "matrix-rain",
+      "source": "./matrix-rain"
+    },
+    {
+      "name": "holo-hud",
+      "source": "./holo-hud"
+    }
   ]
 }

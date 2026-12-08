@@ -27,3 +27,9 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 ```
 /plugin install matrix-rain --marketplace abdakovicarmin3-cell/cosmos-boot
 ```
+
+`holo-hud`: a holographic HUD look with the same password lock. See `holo-hud/README.md`.
+
+```
+/plugin install holo-hud --marketplace abdakovicarmin3-cell/cosmos-boot
+```
